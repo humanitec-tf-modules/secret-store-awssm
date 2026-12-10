@@ -22,6 +22,7 @@ Prerequisites:
 - If you use EKS Pod Identity, the [EKS Pod Identity Agent](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html) add-on is installed on the EKS cluster
 - If you use IRSA and let the module create the IAM role, an [IAM OIDC provider](https://docs.aws.amazon.com/eks/latest/userguide/enable-iam-roles-for-service-accounts.html) exists for the EKS cluster in the account of the `aws` provider
 - For an Environment-local secret store, the Environment namespace exists
+- The credentials of the `kubernetes` provider can `list` CustomResourceDefinitions (resource `customresourcedefinitions` in the API group `apiextensions.k8s.io`) cluster-wide, which requires a ClusterRole bound by a ClusterRoleBinding. The module looks up the `SecretStore` CRD on every plan, see [Installation order](#installation-order). If the credentials are restricted to some namespaces, the plan fails with `Forbidden`
 
 The Secrets Manager is located in the AWS account of the `aws` provider passed in to the module. Use [cross-account secret references](#reference-secrets-in-other-aws-accounts) to access secrets in other AWS accounts.
 
